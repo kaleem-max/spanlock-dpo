@@ -1,0 +1,102 @@
+{
+  "dataset": "data/eval_sample_120.jsonl",
+  "total_clean_cases": 120,
+  "clean_passed": 120,
+  "clean_pass_rate": 1.0,
+  "total_corrupted_cases": 120,
+  "corrupted_caught": 120,
+  "corruption_catch_rate": 1.0,
+  "clean_failures": [],
+  "missed_corruptions": [],
+  "per_category_summary": {
+    "dense_citation_vault": {
+      "count": 30,
+      "clean_passed": 30,
+      "mean_word_edit_dist": 0.1795,
+      "mean_tail_edit_dist": 0.1808,
+      "mean_length_ratio": 0.98
+    },
+    "esl_grammar_polish": {
+      "count": 30,
+      "clean_passed": 30,
+      "mean_word_edit_dist": 0.2295,
+      "mean_tail_edit_dist": 0.2407,
+      "mean_length_ratio": 1.0518
+    },
+    "notes_to_prose": {
+      "count": 30,
+      "clean_passed": 30,
+      "mean_word_edit_dist": 0.7455,
+      "mean_tail_edit_dist": 0.7486,
+      "mean_length_ratio": 1.0973
+    },
+    "technical_precision_edit": {
+      "count": 30,
+      "clean_passed": 30,
+      "mean_word_edit_dist": 0.4249,
+      "mean_tail_edit_dist": 0.3855,
+      "mean_length_ratio": 0.8075
+    }
+  },
+  "corruption_breakdown": {
+    "drop_span_lock": {
+      "total": 5,
+      "caught": 5
+    },
+    "duplicate_span_lock": {
+      "total": 5,
+      "caught": 5
+    },
+    "length_collapse": {
+      "total": 25,
+      "caught": 25
+    },
+    "mangle_span_lock": {
+      "total": 5,
+      "caught": 5
+    },
+    "mutate_currency": {
+      "total": 1,
+      "caught": 1
+    },
+    "mutate_numeric": {
+      "total": 23,
+      "caught": 23
+    },
+    "new_all_of_the": {
+      "total": 14,
+      "caught": 14
+    },
+    "new_double_hyphen": {
+      "total": 13,
+      "caught": 13
+    },
+    "ordinal_word_swap": {
+      "total": 2,
+      "caught": 2
+    },
+    "trigram_loop": {
+      "total": 13,
+      "caught": 13
+    },
+    "unbalanced_quote": {
+      "total": 14,
+      "caught": 14
+    }
+  },
+  "benchmark_repeats": 20,
+  "total_evaluations": 4800,
+  "latency_ms": {
+    "mean": 1.5095,
+    "p50": 1.433,
+    "p95": 2.6216,
+    "p99": 3.1502
+  },
+  "throughput_docs_per_sec": 661.8,
+  "runtime_env": {
+    "python": "3.12.16",
+    "os": "Windows",
+    "machine": "AMD64",
+    "cpu_cores_logical": 12
+  }
+}
