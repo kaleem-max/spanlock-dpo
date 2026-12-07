@@ -78,7 +78,7 @@ docker build -f Dockerfile.rocm -t spanlock-rocm .
 docker run --rm --device=/dev/kfd --device=/dev/dri --group-add video --ipc=host spanlock-rocm
 ```
 
-Additional technical write-up on delta-W souping, source-first repair, and ROCm/HIP quantization flags lives in [docs/notes.md](docs/notes.md).
+Project summary page: [kaleem-max.github.io/spanlock-dpo](https://kaleem-max.github.io/spanlock-dpo/). Additional technical write-up on delta-W souping, source-first repair, and ROCm/HIP quantization flags lives in [docs/notes.md](docs/notes.md).
 
 ## Data & Scope Note
 
