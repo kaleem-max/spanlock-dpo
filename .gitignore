@@ -1,0 +1,34 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Model artifacts and training outputs
+checkpoints/
+outputs/
+llama.cpp/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+imatrix*.dat
+wandb/
+
+# Local environment and OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log

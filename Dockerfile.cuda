@@ -1,0 +1,29 @@
+# Build: docker build -f Dockerfile.cuda -t spanlock-cuda .
+# Run:   docker run --rm -it --gpus all --ipc=host -v "$PWD":/workspace spanlock-cuda
+
+FROM pytorch/pytorch:2.7.0-cuda12.8-cudnn9-runtime
+
+ENV SAFETENSORS_FAST_GPU=1 \
+    HF_XET_HIGH_PERFORMANCE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /workspace
+
+COPY pyproject.toml README.md ./
+COPY spanlock ./spanlock
+COPY configs ./configs
+COPY scripts ./scripts
+COPY data ./data
+
+RUN pip install --no-cache-dir \
+    "bitsandbytes>=0.45" \
+    "transformers>=4.51" \
+    "peft>=0.15" \
+    "trl>=0.16" \
+    "accelerate>=1.5" \
+    "datasets>=3.4" \
+    "huggingface-hub>=0.30" \
+    "pyyaml>=6.0" && \
+    pip install --no-cache-dir --no-deps .
+
+CMD ["python", "-m", "spanlock.env_report"]
