@@ -1,0 +1,41 @@
+name: h100_spot_bf16
+hardware_profile: h100_spot_1x80gb
+backend: cuda
+model_name: Qwen/Qwen3-4B
+alt_models:
+  - Qwen/Qwen3-14B
+mode: dpo
+precision: bf16
+use_4bit: false
+attn_implementation: sdpa
+rocm_fa_impl: null
+max_seq_len: 2048
+micro_batch_size: 4
+grad_accum: 4
+num_devices: 1
+sft_lr: 3.0e-6
+dpo_lr: 8.0e-6
+rpo_alpha: 0.35
+beta: 0.1
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+save_steps: 20
+resume_from_checkpoint: auto
+atomic_checkpoint: true
+checkpoint_targets:
+  - local
+  - huggingface-hub
+dataset_path: data/eval_sample_120.jsonl
+output_dir: outputs/h100_spot_bf16
+edit_intensity_min: 0.12
+edit_intensity_max: 0.24
+seed: 42

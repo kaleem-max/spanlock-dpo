@@ -1,0 +1,39 @@
+name: t4x2_qlora
+hardware_profile: t4_2x16gb
+backend: cuda
+model_name: Qwen/Qwen3-4B
+alt_models: []
+mode: dpo
+precision: fp16
+use_4bit: true
+attn_implementation: sdpa
+rocm_fa_impl: null
+max_seq_len: 1280
+micro_batch_size: 1
+grad_accum: 8
+num_devices: 2
+sft_lr: 3.0e-6
+dpo_lr: 8.0e-6
+rpo_alpha: 0.35
+beta: 0.1
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+save_steps: 50
+resume_from_checkpoint: auto
+atomic_checkpoint: false
+checkpoint_targets:
+  - local
+dataset_path: data/eval_sample_120.jsonl
+output_dir: outputs/t4x2_qlora
+edit_intensity_min: 0.12
+edit_intensity_max: 0.24
+seed: 42
