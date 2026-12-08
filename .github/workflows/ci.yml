@@ -32,3 +32,9 @@ jobs:
 
       - name: Check local verifier benchmark
         run: python -m spanlock.bench_verifier --input data/eval_sample_120.jsonl --check
+
+      - name: Check zero-inversion DPO pair miner
+        run: python -m spanlock.pair_miner --input data/eval_sample_120.jsonl --self-test
+
+      - name: Check ROCm/CUDA pre-flight script (CPU fallback)
+        run: python scripts/rocm_preflight.py --cpu-fallback

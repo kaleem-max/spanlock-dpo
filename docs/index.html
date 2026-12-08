@@ -196,11 +196,17 @@
             <td>Verifier throughput</td>
             <td>661.8 docs/sec</td>
           </tr>
+          <tr>
+            <td>Zero-inversion DPO pair mining self-test</td>
+            <td>240 pairs / 120 prompts (120 margin + 120 contrast, 0 inversions)</td>
+          </tr>
         </tbody>
       </table>
       <p class="note">
         Full per-category edit distances and corruption breakdown are stored in
-        <a href="https://github.com/kaleem-max/spanlock-dpo/blob/main/results/local_verifier_baseline.json">results/local_verifier_baseline.json</a>.
+        <a href="https://github.com/kaleem-max/spanlock-dpo/blob/main/results/local_verifier_baseline.json">results/local_verifier_baseline.json</a>,
+        and pair-mining audit counts in
+        <a href="https://github.com/kaleem-max/spanlock-dpo/blob/main/results/local_pair_mining_baseline.json">results/local_pair_mining_baseline.json</a>.
       </p>
     </section>
 
@@ -265,6 +271,8 @@
 cd spanlock-dpo
 uv venv --python 3.12 &amp;&amp; uv pip install -e ".[dev]"
 ruff check . &amp;&amp; pytest -v
+python -m spanlock.pair_miner --input data/eval_sample_120.jsonl --self-test
+python scripts/rocm_preflight.py --cpu-fallback
 python -m spanlock.train --config configs/mi300x_bf16.yaml --mode dpo --dry-run</code></pre>
     </section>
 

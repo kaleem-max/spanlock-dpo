@@ -54,8 +54,9 @@ This keeps the repair prompt close to the single-pass token budget and forces th
 ### PyTorch & vLLM on AMD Instinct MI300X (`gfx942`)
 
 - **Native BF16 without `bitsandbytes`**: With 192 GB HBM3 on a single MI300X, `Qwen3-4B` and `Qwen3-14B` fit comfortably in native BF16 LoRA (`use_4bit: false`) with zero NF4 dequantization overhead and zero multi-GPU DDP synchronization. `pyproject.toml` isolates `rocm` extras without `bitsandbytes` and points `uv` at the official PyTorch ROCm wheel index.
-- **Composable Kernel FlashAttention via SDPA**: `Dockerfile.rocm` and `spanlock/train.py` set `ROCM_FA_IMPL=ck` and `HIP_FORCE_DEV_KERNARG=1` alongside `attn_implementation="sdpa"`.
+- **Composable Kernel FlashAttention via SDPA**: `Dockerfile.rocm` and `spanlock/train.py` set `ROCM_FA_IMPL=ck` and `HIP_FORCE_DEV_KERNARG=1` alongside `attn_implementation="sdpa"`. Before launching a paid or grant MI300X job, run `python scripts/rocm_preflight.py --strict-rocm` to verify HIP visibility, `ROCM_FA_IMPL=ck`, SDPA support, and BF16 vs FP32 matmul parity (use `--cpu-fallback` on CPU-only laptops and CI).
 - **vLLM rollout benchmarking (`scripts/vllm_rocm_bench.py`)**: On-policy DPO rollout generation is often slower than gradient updates. `scripts/vllm_rocm_bench.py` spawns isolated subprocesses with `VLLM_ROCM_USE_AITER=0` and `VLLM_ROCM_USE_AITER=1` so throughput gains from ROCm AITER kernels are measured cleanly without process-level env caching.
+- **Zero-inversion DPO pair mining (`spanlock/pair_miner.py`)**: Scalar reward scorers occasionally assign higher fluency scores to rollouts that silently dropped an inline `[[A01]]` lock or altered a currency value. `spanlock/pair_miner.py` enforces a strict zero-inversion gate before writing TRL `{prompt, chosen, rejected, meta}` pairs: `chosen` must always pass `spanlock.verifier`, passing-vs-passing negatives require `score_margin >= min_margin` (default `0.15`), and verifier-failing negatives are tagged with their exact failure codes in `meta.rejected_failures`.
 
 ### Domain-Calibrated Imatrix GGUF + Q8_0 KLD Audit
 

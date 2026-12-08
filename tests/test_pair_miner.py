@@ -155,3 +155,36 @@ def test_pair_miner_cli_self_test_exits_zero_with_zero_inversions() -> None:
     assert summary["inversions"] == 0
     assert summary["chosen_verified_rate"] == 1.0
     assert payload["scalar_inversions_corrected"] == 30
+
+
+def test_rocm_preflight_cpu_fallback_cli() -> None:
+    proc = subprocess.run(
+        [sys.executable, "scripts/rocm_preflight.py", "--cpu-fallback"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
+    payload = json.loads(proc.stdout)
+    assert payload["status"] == "ok"
+    assert payload["accelerator_backend"] in {"cpu", "cuda", "rocm"}
+    assert "ROCM_FA_IMPL" in payload["env_flags"]
+    assert "HIP_FORCE_DEV_KERNARG" in payload["env_flags"]
+    assert "HF_XET_HIGH_PERFORMANCE" in payload["env_flags"]
+    parity = payload["bf16_parity"]
+    assert parity["parity_ok"] is True
+    assert parity["all_finite"] is True
+    assert 0.0 < parity["max_abs_err"] < 0.25
+
+    if payload["accelerator_backend"] != "rocm":
+        strict = subprocess.run(
+            [sys.executable, "scripts/rocm_preflight.py", "--strict-rocm"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert strict.returncode == 1
+        strict_payload = json.loads(strict.stdout)
+        assert strict_payload["status"] == "failed"
