@@ -1,0 +1,16 @@
+{
+  "dataset": "data/eval_sample_120.jsonl",
+  "min_margin": 0.15,
+  "max_pairs_per_prompt": 2,
+  "summary": {
+    "total_prompts": 120,
+    "pairs_emitted": 240,
+    "margin_pairs": 120,
+    "contrast_pairs": 120,
+    "skipped_no_valid": 0,
+    "skipped_margin": 0,
+    "inversions": 0,
+    "chosen_verified_rate": 1.0
+  },
+  "scalar_inversions_corrected": 30
+}
